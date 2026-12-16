@@ -2032,7 +2032,10 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     #contactForm .contact-actions {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px}
     #contactForm .contact-actions .form-submit {max-width:100%!important;width:100%!important;min-width:0!important;justify-content:center;min-height:50px;white-space:normal;overflow-wrap:anywhere}
     #contactForm .form-submit:disabled {opacity:1;cursor:progress;background:#495d52!important;transform:none!important;box-shadow:none!important}
-    #contactForm .form-submit:disabled b {display:none}
+    #contactForm .form-submit:disabled svg {display:none}
+    #contactForm .topic-action svg {vertical-align:middle}
+    #contactForm .form-submit svg {flex:none}
+    #contactForm .form-submit span {min-width:0}
     #directMail {border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px 12px;color:#425b50}
     #contactForm .form-privacy {text-align:center;line-height:1.45;font-size:max(12px,calc(11px * var(--display-scale)))!important}
     #formStatus {width:100%;overflow-wrap:anywhere;scroll-margin-block:90px 30px}
@@ -2785,7 +2788,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
                 <option data-i18n="subjectOther">Autre</option>
               </select>
             </label>
-            <a id="contactInvoice" class="topic-action" href="https://status.wi-line.fr/82973c2800815407e4de7ffc45cd77b8" target="_blank" rel="noopener" hidden><span data-i18n="mobileInvoicesDetail">Récupérer une facture</span> ↗</a>
+            <a id="contactInvoice" class="topic-action" href="https://status.wi-line.fr/82973c2800815407e4de7ffc45cd77b8" target="_blank" rel="noopener" hidden><span data-i18n="mobileInvoicesDetail">Récupérer une facture</span> <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
             <a id="contactCall" class="topic-action" href="tel:+32486999251" hidden><span id="urgentLabel">Besoin d’aide sur place ?</span> <b>+32 486 999 251</b></a>
           </div>
           <div class="form-row contact-identity">
@@ -2801,7 +2804,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
           </details>
           <label><span data-i18n="messageLabel">Votre message *</span><textarea data-i18n-placeholder="messagePlaceholder" name="message" rows="4" maxlength="4000" required placeholder="Comment pouvons-nous vous aider ?"></textarea></label>
           <div class="contact-actions">
-            <button class="btn btn-primary form-submit" type="submit"><span data-i18n="sendMessage">Envoyer mon message</span><b aria-hidden="true">↗</b></button>
+            <button class="btn btn-primary form-submit" type="submit"><span data-i18n="sendMessage">Envoyer mon message</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
             <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
             <button id="directMail" type="button" hidden>Utiliser mon application e-mail</button>
           </div>
