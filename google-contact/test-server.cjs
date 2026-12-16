@@ -1,0 +1,16 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const props=new Map(),cache=new Map(),sent=[];
+let quota=100,fail=false;
+const c={ContentService:{MimeType:{JSON:'json'},createTextOutput(text){return {text,setMimeType(){return this}}}},LockService:{getScriptLock(){return {tryLock(){return true},releaseLock(){}}}},PropertiesService:{getScriptProperties(){return {getProperty:k=>props.get(k),setProperty:(k,v)=>props.set(k,v)}}},CacheService:{getScriptCache(){return cache}},Utilities:{formatDate(){return '2026-12-16'},DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(alg,s)=>crypto.createHash(alg).update(s).digest(),base64EncodeWebSafe:b=>b.toString('base64url')},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:m=>{if(fail)throw Error('fail');sent.push(m);quota--}}};
+cache.put=(k,v)=>cache.set(k,v);
+vm.createContext(c);vm.runInContext(fs.readFileSync(__dirname+'/Code.gs','utf8'),c);
+const base={nom_complet:'Client Exemple',email:'test@example.org',message:'Test & é 40°',topic:'subjectInvoice',langue:'fr',reference:'PNW-'+'A'.repeat(32)};
+const post=(p={})=>JSON.parse(c.doPost({parameter:{...base,...p},postData:{length:250}}).text);
+assert.equal(post().success,true);assert.equal(sent[0].to,'ahb.lavoir@gmail.com');assert.equal(sent[0].replyTo,base.email);assert(sent[0].body.includes(base.nom_complet));assert.equal(post().duplicate,true);assert.equal(sent.length,1);
+assert.equal(post({message:'changed'}).success,false);
+for(const p of [{_honey:'spam'},{email:'a@b.c,b@a.c'},{nom_complet:' '},{message:' '},{topic:'toString'},{langue:'zz'},{reference:'bad'},{nom_complet:'test\nBcc: spam'}]) assert.equal(post(p).success,false);
+assert.equal(sent.length,1);
+for(const lang of ['fr','nl','en','de','it','es','pt','ro','pl','uk','ru'])assert.equal(post({langue:lang,email:lang+'@example.org',reference:'PNW-'+crypto.randomBytes(16).toString('hex').toUpperCase()}).success,true);
+const reference='PNW-'+'B'.repeat(32);fail=true;assert.equal(post({reference}).success,false);fail=false;assert.equal(post({reference}).success,true);assert.equal(post({reference:'PNW-'+'C'.repeat(32)}).success,true);assert.equal(post({reference:'PNW-'+'D'.repeat(32)}).code,'limit');
+quota=0;assert.equal(post({reference:'PNW-'+'E'.repeat(32),email:'quota@example.org'}).code,'limit');
+console.log('PASS: full-name data, all 11 languages, recipient/reply-to, duplicate prevention, validation, spam limits, provider failure');
