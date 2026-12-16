@@ -1,0 +1,29 @@
+name: Test réel formulaire Google (branche de préparation uniquement)
+on:
+  push:
+    branches: [contact-google-preparation]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test du script et des traductions
+        run: |
+          cd google-contact
+          node test-server.cjs
+          node test-client.cjs
+      - name: Installer Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --save-dev playwright@1.55.0
+          npx playwright install --with-deps chromium webkit
+      - name: Tester sur le site de préparation
+        run: |
+          cp google-contact/index.html google-contact/app.js .
+          cp google-contact/live-test.mjs .
+          python3 -m http.server 4173 >/tmp/pnw.log 2>&1 &
+          sleep 2
+          node live-test.mjs
