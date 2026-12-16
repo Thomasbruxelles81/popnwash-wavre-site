@@ -2030,7 +2030,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     #contactExtras summary::-webkit-details-marker {display:none}
     #contactExtras summary::before {content:"+";font:500 21px/1 system-ui;width:1em;text-align:center}
     #contactExtras[open] summary::before {content:"−"}
-    #contactExtras .form-row {padding:2px 0 15px}
+    #contactExtras .form-row {grid-template-columns:1fr;padding:2px 0 15px}
     #contactForm .topic-action {display:block;padding:11px 12px;margin-top:8px;background:var(--softgreen);border-radius:11px;text-decoration:underline;text-underline-offset:3px}
     #contactCall b {white-space:nowrap}
     #contactForm .contact-actions {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px}
@@ -2775,9 +2775,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
       <div class="contact-form-card">
         <span class="section-kicker" data-i18n="writeUs">Écrivez-nous</span>
         <h3 data-i18n="contactFormTitle">Comment pouvons‑nous vous aider ?</h3>
-        <form id="contactForm" method="post" action="https://formsubmit.co/ahb.lavoir@gmail.com">
-          <input type="hidden" name="_subject" value="POP’n WASH Wavre – Contact">
-          <input type="hidden" name="_template" value="table">
+        <form id="contactForm" method="post" action="https://script.google.com/macros/s/AKfycbwyOsjzd1fDKIImQW2XnySzsjH4IDEbUG2MzfHCTyV1YN2Lj6OhIz4z0xYl_MxbygF9xA/exec">
           <input class="form-honey" hidden type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="contact-topic">
             <label><span data-i18n="subjectLabel">Sujet *</span>
@@ -2796,13 +2794,12 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
             <a id="contactCall" class="topic-action" href="tel:+32486999251" hidden><span id="urgentLabel">Besoin d’aide sur place ?</span> <b>+32 486 999 251</b></a>
           </div>
           <div class="form-row contact-identity">
-            <label><span data-i18n="firstName">Prénom *</span><input id="contactFirstName" name="prenom" type="text" maxlength="80" autocomplete="given-name" required></label>
+            <label><span data-i18n="firstName">Nom et prénom *</span><input id="contactFirstName" name="nom_complet" type="text" maxlength="160" autocomplete="name" required></label>
             <label><span data-i18n="emailLabel">E-mail *</span><input name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
           </div>
           <details id="contactExtras">
-            <summary><span id="extrasLabel">Nom et téléphone (facultatifs)</span></summary>
+            <summary><span id="extrasLabel">Téléphone (facultatif)</span></summary>
             <div class="form-row">
-              <label><span data-i18n="lastName">Nom</span><input name="nom" maxlength="80" type="text" autocomplete="family-name"></label>
               <label><span data-i18n="phoneLabel">Téléphone</span><input name="telephone" maxlength="40" type="tel" autocomplete="tel"></label>
             </div>
           </details>
@@ -2843,7 +2840,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     </div>
   </dialog>
 
-  <script src="app.js?v=contact-20261216c" defer></script>
+  <script src="app.js?v=contact-google-20261216" defer></script>
   <script src="display-scale.js?v=stable-range-20261010" defer></script>
   <script src="refonte-global.js?v=contact-20261216" defer></script>
   <script src="premium-popwash-v6.js?v=proofread-20261010" defer></script>

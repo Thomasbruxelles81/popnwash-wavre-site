@@ -45,9 +45,9 @@ jobs:
               await page.route('**/*',route=>{
                 const req=route.request(), url=new URL(req.url());
                 if(url.origin==='http://127.0.0.1:4173') return route.continue();
-                if(url.hostname==='formsubmit.co' && req.method()==='POST'){
+                if(url.hostname==='script.google.com' && req.method()==='POST'){
                   sent.push(new URLSearchParams(req.postData()));
-                  return route.fulfill({json:{success:true},headers:{'Access-Control-Allow-Origin':'*'}});
+                  return route.fulfill({json:{success:true,reference:sent.at(-1).get('reference')},headers:{'Access-Control-Allow-Origin':'*'}});
                 }
                 return route.abort();
               });
@@ -61,7 +61,7 @@ jobs:
               await form.locator('select').selectOption({label:'Problème à la laverie'});
               assert(await form.locator('#contactCall').isVisible());
               assert(await form.locator('#contactInvoice').isHidden());
-              await form.locator('[name=prenom]').fill('Camille');
+              await form.locator('[name=nom_complet]').fill('Camille Exemple');
               await form.locator('[name=email]').fill('form-test@example.org');
               await form.locator('textarea').fill('Test du séchoir & du paiement.');
               await form.locator('textarea').blur();
@@ -73,9 +73,9 @@ jobs:
               assert.equal(sent.length,1);
               assert.equal(sent[0].get('langue'),'fr');
               assert.equal(sent[0].get('message'),'Test du séchoir & du paiement.');
-              assert.match(sent[0].get('reference'),/^PNW-[A-F0-9]{8}$/);
+              assert.match(sent[0].get('reference'),/^PNW-[A-F0-9]{32}$/);
               const status=await form.locator('#formStatus').innerText();
-              assert(status.includes('Merci, Camille') && status.includes(sent[0].get('reference')));
+              assert(status.includes('Merci !') && status.includes(sent[0].get('reference').slice(0,12)));
               assert.equal(await form.locator('textarea').inputValue(),'');
               await page.locator('#formStatus').screenshot({path:'qa-screenshots/confirmation-'+width+'.png'});
               console.log('Contact OK',engine.name(),width);
