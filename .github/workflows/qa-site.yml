@@ -66,8 +66,9 @@ jobs:
               await form.locator('textarea').fill('Test du séchoir & du paiement.');
               await form.locator('textarea').blur();
               assert(await form.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+              assert(await form.evaluate(el=>getComputedStyle(el.closest('.contact-form-card')).opacity==='1'));
               await form.screenshot({path:'qa-screenshots/contact-'+width+'.png'});
-              await form.locator('[type=submit]').press('Enter');
+              await form.locator('[type=submit]').tap();
               await page.locator('#formStatus.success').waitFor();
               assert.equal(sent.length,1);
               assert.equal(sent[0].get('langue'),'fr');
@@ -76,6 +77,7 @@ jobs:
               const status=await form.locator('#formStatus').innerText();
               assert(status.includes('Merci, Camille') && status.includes(sent[0].get('reference')));
               assert.equal(await form.locator('textarea').inputValue(),'');
+              await page.locator('#formStatus').screenshot({path:'qa-screenshots/confirmation-'+width+'.png'});
               console.log('Contact OK',engine.name(),width);
             } finally { await b.close(); }
           }

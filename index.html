@@ -2007,6 +2007,10 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     html[data-theme="dark"] .parcel-photos img[src*="casiers-vinted-go-wavre.webp"]{background:#292d2a}
   </style>
   <style id="contact-feedback">
+    #contact a.social-link.instagram:is(:hover,:focus-visible,.rf-hover-active) {
+      background:#a11d41!important;border-color:#ffc8c8!important;color:white!important;
+      box-shadow:0 0 0 3px rgba(255,200,200,.55)!important
+    }
     #contactForm [hidden] {display:none!important}
     #contactForm {gap:14px}
     #contactForm :is(label,.form-row,details,select,input,textarea,.contact-topic,.contact-actions) {min-width:0;max-width:100%}
@@ -2744,7 +2748,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     </section>
 
     <section class="section-shell contact-section contact-section-v2" id="contact">
-      <div class="contact-info reveal">
+      <div class="contact-info">
         <div class="contact-photo"><img src="assets/photos/facade-laverie-popnwash-wavre.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Façade de POP’n WASH Wavre, laverie automatique ouverte 7 jours sur 7"/></div>
         <div class="contact-info-copy">
           <span class="section-kicker" data-i18n="contactKicker2">Contact</span>
@@ -2768,7 +2772,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
         </div>
       </div>
 
-      <div class="contact-form-card reveal" data-delay="100">
+      <div class="contact-form-card">
         <span class="section-kicker" data-i18n="writeUs">Écrivez-nous</span>
         <h3 data-i18n="contactFormTitle">Comment pouvons‑nous vous aider ?</h3>
         <form id="contactForm" method="post" action="https://formsubmit.co/ahb.lavoir@gmail.com">
@@ -2841,7 +2845,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
 
   <script src="app.js?v=contact-20261216c" defer></script>
   <script src="display-scale.js?v=stable-range-20261010" defer></script>
-  <script src="refonte-global.js?v=proofread-20261010" defer></script>
+  <script src="refonte-global.js?v=contact-20261216" defer></script>
   <script src="premium-popwash-v6.js?v=proofread-20261010" defer></script>
   <script src="floating-preferences.js?v=20261010b" defer></script>
   <script src="header-ux.js?v=browse-below-header-20261011" defer></script>

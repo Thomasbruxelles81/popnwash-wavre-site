@@ -84,7 +84,7 @@ document.querySelectorAll(".rf-bonus-choices button").forEach(el=>el.addEventLis
 }));
 /* Preserve meaningful hover feedback even when browser emulation lacks CSS
    hover capability. Focus-visible is provided in CSS for keyboard users. */
-document.querySelectorAll('a.social-link.facebook').forEach(link=>{
+document.querySelectorAll('#contact a.social-link').forEach(link=>{
   link.addEventListener('pointerenter',()=>link.classList.add('rf-hover-active'));
   link.addEventListener('mouseenter',()=>link.classList.add('rf-hover-active'));
   link.addEventListener('pointerleave',()=>link.classList.remove('rf-hover-active'));
