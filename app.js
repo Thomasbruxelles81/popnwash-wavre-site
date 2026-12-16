@@ -337,17 +337,17 @@ window.addEventListener('resize',syncBackToTop,{passive:true});
 syncBackToTop();
 
 const formMessages={
-fr:{sending:"Envoi en cours…",success:"Merci{name} ! Votre message est bien parti. Nous revenons vers vous rapidement. À bientôt chez POP'n WASH Wavre ✨",error:"L’envoi automatique n’a pas abouti. Vous pouvez nous écrire directement à"},
-nl:{sending:"Bezig met verzenden…",success:"Bedankt{name}! Uw bericht is verzonden. We antwoorden zo snel mogelijk. Tot binnenkort bij POP'n WASH Wavre ✨",error:"Automatisch verzenden is niet gelukt. U kunt ons rechtstreeks mailen op"},
-en:{sending:"Sending…",success:"Thank you{name}! Your message has been sent. We’ll get back to you soon. See you at POP'n WASH Wavre ✨",error:"Automatic sending did not work. You can email us directly at"},
-de:{sending:"Wird gesendet…",success:"Danke{name}! Ihre Nachricht wurde gesendet. Wir melden uns schnellstmöglich. Bis bald bei POP'n WASH Wavre ✨",error:"Der automatische Versand hat nicht funktioniert. Sie können uns direkt schreiben an"},
-it:{sending:"Invio in corso…",success:"Grazie{name}! Il messaggio è stato inviato. Ti risponderemo presto. A presto da POP'n WASH Wavre ✨",error:"L’invio automatico non è riuscito. Puoi scriverci direttamente a"},
-es:{sending:"Enviando…",success:"¡Gracias{name}! Tu mensaje se ha enviado. Te responderemos pronto. Hasta pronto en POP'n WASH Wavre ✨",error:"El envío automático no ha funcionado. Puedes escribirnos directamente a"},
-pt:{sending:"A enviar…",success:"Obrigado{name}! A sua mensagem foi enviada. Responderemos em breve. Até breve na POP'n WASH Wavre ✨",error:"O envio automático não funcionou. Pode escrever-nos diretamente para"},
-ro:{sending:"Se trimite…",success:"Mulțumim{name}! Mesajul a fost trimis. Vă răspundem cât mai curând. Pe curând la POP'n WASH Wavre ✨",error:"Trimiterea automată nu a funcționat. Ne puteți scrie direct la"},
-pl:{sending:"Wysyłanie…",success:"Dziękujemy{name}! Wiadomość została wysłana. Odpowiemy wkrótce. Do zobaczenia w POP'n WASH Wavre ✨",error:"Automatyczne wysyłanie nie powiodło się. Możesz napisać bezpośrednio na"},
-uk:{sending:"Надсилання…",success:"Дякуємо{name}! Повідомлення надіслано. Ми відповімо якнайшвидше. До зустрічі в POP'n WASH Wavre ✨",error:"Автоматичне надсилання не вдалося. Ви можете написати нам напряму на"},
-ru:{sending:"Отправка…",success:"Спасибо{name}! Сообщение отправлено. Мы ответим в ближайшее время. До встречи в POP'n WASH Wavre ✨",error:"Автоматическая отправка не сработала. Вы можете написать нам напрямую на"}
+  fr:{sending:"Envoi en cours…",success:"Merci{name} ! Votre message a bien été envoyé à POP’n WASH Wavre. Nous vous répondrons dès que possible.",error:"Envoi non confirmé. Votre message est toujours dans le formulaire. Vous pouvez aussi l’envoyer par e-mail à"},
+  nl:{sending:"Bezig met verzenden…",success:"Bedankt{name}! Uw bericht is verzonden naar POP’n WASH Wavre. We antwoorden zo snel mogelijk.",error:"De verzending is niet bevestigd. Uw bericht staat nog in het formulier. U kunt het ook mailen naar"},
+  en:{sending:"Sending…",success:"Thank you{name}! Your message has been sent to POP’n WASH Wavre. We’ll reply as soon as possible.",error:"We couldn’t confirm delivery. Your message is still in the form. You can also email it to"},
+  de:{sending:"Wird gesendet…",success:"Vielen Dank{name}! Ihre Nachricht wurde an POP’n WASH Wavre gesendet. Wir antworten so bald wie möglich.",error:"Der Versand wurde nicht bestätigt. Ihre Nachricht steht noch im Formular. Sie können sie auch per E-Mail senden an"},
+  it:{sending:"Invio in corso…",success:"Grazie{name}! Il tuo messaggio è stato inviato a POP’n WASH Wavre. Ti risponderemo il prima possibile.",error:"Invio non confermato. Il messaggio è ancora nel modulo. Puoi anche inviarlo via e-mail a"},
+  es:{sending:"Enviando…",success:"¡Gracias{name}! Tu mensaje se ha enviado a POP’n WASH Wavre. Te responderemos lo antes posible.",error:"No se ha podido confirmar el envío. El mensaje sigue en el formulario. También puedes enviarlo por correo a"},
+  pt:{sending:"A enviar…",success:"Obrigado{name}! A sua mensagem foi enviada à POP’n WASH Wavre. Responderemos assim que possível.",error:"Não foi possível confirmar o envio. A mensagem continua no formulário. Também pode enviá-la por e-mail para"},
+  ro:{sending:"Se trimite…",success:"Mulțumim{name}! Mesajul a fost trimis către POP’n WASH Wavre. Vă vom răspunde cât mai curând.",error:"Trimiterea nu a fost confirmată. Mesajul este încă în formular. Îl puteți trimite și prin e-mail la"},
+  pl:{sending:"Wysyłanie…",success:"Dziękujemy{name}! Wiadomość została wysłana do POP’n WASH Wavre. Odpowiemy tak szybko, jak to możliwe.",error:"Nie udało się potwierdzić wysyłki. Wiadomość nadal jest w formularzu. Możesz ją też wysłać na adres"},
+  uk:{sending:"Надсилання…",success:"Дякуємо{name}! Ваше повідомлення надіслано до POP’n WASH Wavre. Ми відповімо якнайшвидше.",error:"Надсилання не підтверджено. Повідомлення залишилося у формі. Його також можна надіслати на адресу"},
+  ru:{sending:"Отправка…",success:"Спасибо{name}! Ваше сообщение отправлено в POP’n WASH Wavre. Мы ответим как можно скорее.",error:"Отправка не подтверждена. Сообщение осталось в форме. Его также можно отправить по адресу"}
 };
 // Contact form: direct email delivery via FormSubmit AJAX.
 const contactForm=document.getElementById('contactForm');
@@ -362,36 +362,76 @@ if(contactForm){
       if(firstName) firstName.focus({preventScroll:true});
     },350);
   });
+  const button=contactForm.querySelector('button[type="submit"]');
+  const buttonText=button.querySelector('span');
+  const recipient='ahb.lavoir@gmail.com';
+
+  function clearStatus(){
+    status.className='form-status';
+    status.textContent='';
+  }
+  contactForm.addEventListener('input',clearStatus);
+
+  function offerEmail(fm){
+    status.className='form-status error';
+    status.textContent=fm.error+' ';
+    const link=document.createElement('a');
+    link.textContent=recipient;
+    link.href='mailto:'+recipient;
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      const data=new FormData(contactForm);
+      const name=[data.get('prenom'),data.get('nom')].filter(Boolean).join(' ');
+      const body=[data.get('message'),' ',name,data.get('email'),data.get('telephone')].filter(Boolean).join('\r\n');
+      location.href='mailto:'+recipient+'?subject='+encodeURIComponent(data.get('sujet'))+'&body='+encodeURIComponent(body);
+    });
+    status.append(link);
+  }
+
   contactForm.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(!contactForm.reportValidity()) return;
-    const button=contactForm.querySelector('button[type="submit"]');
-    const buttonText=button.querySelector('span');
-    const original=buttonText.textContent;
-    const fm=formMessages[currentLang]||formMessages.fr;
-    button.disabled=true; buttonText.textContent=fm.sending;
-    status.className='form-status'; status.textContent='';
+    if(button.disabled || !contactForm.reportValidity()) return;
+    const lang=currentLang;
+    const fm=formMessages[lang]||formMessages.fr;
     const data=new FormData(contactForm);
-    data.append('_subject',"Nouveau message depuis le site POP'n WASH Wavre");
-    data.append('_template','table');
-    data.append('_captcha','false');
+    const name=data.get('prenom').trim();
+    clearStatus();
+    status.lang=lang;
+    button.disabled=true;
+    buttonText.textContent=fm.sending;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
     try{
-      const res=await fetch('https://formsubmit.co/ajax/ahb.lavoir@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:data});
-      const body=await res.json().catch(()=>({}));
-      if(!res.ok || body.success===false) throw new Error('send failed');
-      const name=(firstName && firstName.value ? firstName.value : '').trim();
+      if(data.get('_honey')) throw new Error('Invalid form');
+      // Keep this a simple cross-origin POST. There are no file inputs.
+      const fields=new URLSearchParams(data);
+      fields.set('_captcha','false');
+      fields.set('_url','https://popnwash.be/');
+      fields.set('langue',lang);
+      const res=await fetch('https://formsubmit.co/ajax/'+recipient,{
+        method:'POST', headers:{Accept:'application/json'}, body:fields,
+        signal:controller.signal, credentials:'omit', redirect:'error'
+      });
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const result=await res.json();
+      // FormSubmit may return string booleans, including "false" with HTTP 200.
+      if((result?.success!==true && result?.success!=='true') || /activat|confirm your email|verify your email/i.test(result.message)) throw new Error('Unconfirmed');
       status.className='form-status success';
-      status.textContent=fm.success.replace('{name}',name?' '+name:'');
-      contactForm.reset();
-    }catch(err){
-      status.className='form-status error';
-      status.innerHTML=fm.error+' <a href="mailto:ahb.lavoir@gmail.com">ahb.lavoir@gmail.com</a>.';
+      status.textContent=fm.success.replace('{name}',()=>name?', '+name:'');
+      // Do not discard edits made while waiting for a slow response.
+      const now=new FormData(contactForm);
+      if([...data].every(([key,value])=>now.get(key)===value)) contactForm.reset();
+    }catch(error){
+      console.warn('Contact form',error.name,error.message.startsWith('HTTP ')?error.message:'No confirmation');
+      offerEmail(fm);
     }finally{
-      button.disabled=false; buttonText.textContent=original;
+      clearTimeout(timer);
+      button.disabled=false;
+      buttonText.textContent=translations[currentLang].sendMessage;
+      status.scrollIntoView({block:'nearest',behavior:'instant'});
     }
   });
 }
-
 
 // 2026-10-07 compact FAQ categories on mobile/tablet
 {

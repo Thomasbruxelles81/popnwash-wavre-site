@@ -2020,6 +2020,14 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     html[data-theme="dark"] .service-feature-media img[src*="centrale-paiement-wiline.webp"],
     html[data-theme="dark"] .parcel-photos img[src*="casiers-vinted-go-wavre.webp"]{background:#292d2a}
   </style>
+  <style id="contact-feedback">
+    #formStatus { overflow-wrap:anywhere; scroll-margin-block:100px 24px }
+    #formStatus:not(:empty) { font-size:1rem; line-height:1.5; padding:16px; border-radius:16px }
+    #formStatus.success { color:#125632; background:#e2f6de; border:1px solid #a8d7af }
+    #formStatus.success::before { content:"✓"; display:block; font-size:1.4em; line-height:1.2 }
+    html[data-theme="dark"] #formStatus.success { color:#d5ffdc!important; background:#133623!important; border-color:#46835d }
+    #formStatus a { display:block; padding:8px 0; color:inherit!important; text-decoration:underline }
+  </style>
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
@@ -2731,7 +2739,9 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
       <div class="contact-form-card reveal" data-delay="100">
         <span class="section-kicker" data-i18n="writeUs">Écrivez-nous</span>
         <h3 data-i18n="contactFormTitle">Comment pouvons‑nous vous aider ?</h3>
-        <form id="contactForm" novalidate>
+        <form id="contactForm" method="post" action="https://formsubmit.co/ahb.lavoir@gmail.com">
+          <input type="hidden" name="_subject" value="Nouveau message depuis le site POP'n WASH Wavre">
+          <input type="hidden" name="_template" value="table">
           <div class="form-row">
             <label><span data-i18n="firstName">Prénom *</span><input id="contactFirstName" name="prenom" type="text" autocomplete="given-name" required></label>
             <label><span data-i18n="lastName">Nom</span><input name="nom" type="text" autocomplete="family-name"></label>
@@ -2753,7 +2763,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
             </select>
           </label>
           <label><span data-i18n="messageLabel">Votre message *</span><textarea name="message" rows="6" required data-i18n-placeholder="messagePlaceholder" placeholder="Expliquez-nous votre demande, votre idée ou ce que vous aimeriez améliorer..."></textarea></label>
-          <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="form-honey" hidden type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="idea-note">
             <strong data-i18n="ideaTitle">Une idée pour améliorer POP'n WASH ? Dites-nous tout.</strong>
             <span data-i18n="ideaText">Machines, nouveaux produits, confort, coworking, paiement, fidélité, colis, horaires, propreté, services pros, accessibilité… ou une idée complètement nouvelle : vos souhaits nous intéressent. Vous pouvez aussi utiliser la boîte à idées présente dans la laverie.</span>
@@ -2761,7 +2771,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
           <div class="idea-topics" aria-label="Exemples de suggestions"><span data-i18n="ideaMachines">Machines</span><span data-i18n="ideaProducts">Produits</span><span data-i18n="ideaComfort">Confort</span><span data-i18n="ideaPayment">Paiement</span><span data-i18n="ideaHours">Horaires</span><span data-i18n="ideaServices">Services</span><span data-i18n="ideaPros">Professionnels</span><span data-i18n="ideaOther">Autre idée</span></div>
           <p class="form-privacy" data-i18n="privacyText">Vos coordonnées sont utilisées uniquement pour répondre à votre demande.</p>
           <button class="btn btn-primary form-submit" type="submit"><span data-i18n="sendMessage">Envoyer mon message</span><b>↗</b></button>
-          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
         </form>
       </div>
     </section>
@@ -2792,7 +2802,7 @@ html[data-theme="dark"] .lang-menu button[aria-current="true"]{outline:1px solid
     </div>
   </dialog>
 
-  <script src="app.js?v=mobile-links-20261009" defer></script>
+  <script src="app.js?v=contact-20261216a" defer></script>
   <script src="display-scale.js?v=stable-range-20261010" defer></script>
   <script src="refonte-global.js?v=proofread-20261010" defer></script>
   <script src="premium-popwash-v6.js?v=proofread-20261010" defer></script>
